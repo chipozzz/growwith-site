@@ -1,0 +1,153 @@
+/* =========================================================
+   デザイン案（4パターン）
+   ワイヤーフレームの構成はそのままに、色・書体・角の丸み・質感だけを切り替える。
+   <html> に "themed t-a" などのクラスが付いたときだけ効く（wf.js の切り替えボタン）。
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Cormorant+Garamond:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400;500&family=Zen+Maru+Gothic:wght@500;700&family=Outfit:wght@400;500&family=Noto+Serif+JP:wght@500;700&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Noto+Sans+JP:wght@400;500;700&display=swap");
+
+/* ---------- A. 余白のギャラリー：白と黒、明朝体、美術館のような静けさ ---------- */
+html.t-a{
+  --bg:#ffffff; --surface:#ffffff; --ink:#151515; --muted:#6e6e6e; --line:#e2e2e2;
+  --fill:#f5f5f4; --fill2:#ebebea; --dark:#151515;
+  --ph:#ececeb; --ph-img:linear-gradient(135deg,#f3f3f2 0%,#e3e3e2 100%); --ph-text:#a3a3a3;
+  --band:#151515; --band2:#262626; --band-img:linear-gradient(135deg,#1d1d1d,#0d0d0d); --on-band:#ffffff;
+  --accent:#151515; --on-accent:#ffffff; --accent-soft:#f0f0ef;
+  --cta-bg:#151515; --cta-ink:#ffffff; --footer-bg:#ffffff; --footer-ink:#151515; --header-bg:rgba(255,255,255,.92);
+  --radius:0px; --btn-radius:0px;
+  --f-head:"Shippori Mincho","Noto Serif JP",serif; --f-body:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --f-en:"Cormorant Garamond",serif; --en-w:500; --en-ls:.14em; --en-style:normal;
+  --sec-pad:112px;
+}
+/* ---------- B. 夜と宇宙：黒を基調に、銀色の光。香りの「無限」を夜空で表す ---------- */
+html.t-b{
+  --bg:#0d0e11; --surface:#15171c; --ink:#ebe9e4; --muted:#9a9ca2; --line:#2a2d33;
+  --fill:#121419; --fill2:#1b1e24; --dark:#08090b;
+  --ph:#1a1d23; --ph-img:radial-gradient(circle at 72% 28%,#30343d 0%,#1a1d23 45%,#111317 100%); --ph-text:#5f646d;
+  --band:#08090b; --band2:#111317; --band-img:radial-gradient(ellipse at 30% 20%,#2a2e37 0%,#0b0c0f 60%); --on-band:#f3f1ec;
+  --accent:#d8d4cb; --on-accent:#0d0e11; --accent-soft:#20242b;
+  --cta-bg:#15171c; --cta-ink:#f3f1ec; --footer-bg:#08090b; --footer-ink:#ebe9e4; --header-bg:rgba(13,14,17,.88);
+  --radius:2px; --btn-radius:999px;
+  --f-head:"Zen Kaku Gothic New","Noto Sans JP",sans-serif; --f-body:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+  --f-en:"Jost",sans-serif; --en-w:300; --en-ls:.22em; --en-style:normal;
+  --sec-pad:104px;
+}
+/* ---------- C. 霧とラベンダー：やわらかな光と丸み。個人・福祉施設にも親しみやすく ---------- */
+html.t-c{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#2b2f37; --muted:#737a86; --line:#e0e4ea;
+  --fill:#eef0f5; --fill2:#e4e8ee; --dark:#2b2f37;
+  --ph:#e6e9ef; --ph-img:linear-gradient(160deg,#eef1f6 0%,#e2e6ee 50%,#ebe5f1 100%); --ph-text:#9aa1ad;
+  --band:#e8e3f0; --band2:#dfe6ef; --band-img:linear-gradient(135deg,#ece6f3 0%,#dde5ef 100%); --on-band:#2b2f37;
+  --accent:#7a6b9c; --on-accent:#ffffff; --accent-soft:#efebf6;
+  --cta-bg:#2f3340; --cta-ink:#ffffff; --footer-bg:#eef0f5; --footer-ink:#2b2f37; --header-bg:rgba(246,247,249,.9);
+  --radius:16px; --btn-radius:999px;
+  --f-head:"Zen Maru Gothic","Noto Sans JP",sans-serif; --f-body:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+  --f-en:"Outfit",sans-serif; --en-w:500; --en-ls:.08em; --en-style:normal;
+  --sec-pad:96px;
+}
+/* ---------- D. アートの青：雑誌のような大きな英字と、印象に残る一色の青 ---------- */
+html.t-d{
+  --bg:#ffffff; --surface:#ffffff; --ink:#111111; --muted:#5f5f5f; --line:#111111;
+  --fill:#f3f4f7; --fill2:#e7e9ef; --dark:#111111;
+  --ph:#e8eaf0; --ph-img:linear-gradient(135deg,#eceef4 0%,#dde1ea 100%); --ph-text:#9096a3;
+  --band:#1d3fb8; --band2:#14308f; --band-img:linear-gradient(135deg,#2245c4 0%,#14308f 100%); --on-band:#ffffff;
+  --accent:#1d3fb8; --on-accent:#ffffff; --accent-soft:#e6ebfa;
+  --cta-bg:#1d3fb8; --cta-ink:#ffffff; --footer-bg:#111111; --footer-ink:#f2f2f2; --header-bg:rgba(255,255,255,.95);
+  --radius:0px; --btn-radius:0px;
+  --f-head:"Noto Serif JP",serif; --f-body:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --f-en:"Bodoni Moda",serif; --en-w:500; --en-ls:0; --en-style:italic;
+  --sec-pad:104px;
+}
+
+/* =================== 4パターン共通の置きかえ =================== */
+html.themed body{background:var(--bg);color:var(--ink);font-family:var(--f-body);letter-spacing:.02em}
+html.themed h1,html.themed h2,html.themed h3,html.themed .q,html.themed .big,html.themed .yen,html.themed .lead-txt{font-family:var(--f-head)}
+html.themed .sec-head .en,html.themed .page-head .en,html.themed .cta2 .en,html.themed .band .en,
+html.themed .target .en,html.themed .zz-num,html.themed .feat-num,html.themed .fgroup small,html.themed .brand-block .en,
+html.themed .link-banner .cap small,html.themed .msg-open .en{font-family:var(--f-en);font-weight:var(--en-w);letter-spacing:var(--en-ls);font-style:var(--en-style)}
+html.themed .section{padding:calc(var(--sec-pad)*.6) 0}
+@media(min-width:768px){html.themed .section{padding:var(--sec-pad) 0}}
+html.themed .section{border-bottom:0}
+html.themed .section.gray,html.themed .question{background:var(--fill)}
+
+/* 面（カード・ボタン・表など） */
+html.themed .site-header{background:var(--header-bg);backdrop-filter:blur(8px);border-bottom-color:var(--line)}
+html.themed .gnav .sub,html.themed .drawer,html.themed .menu-btn{background:var(--surface);border-color:var(--line)}
+html.themed .menu-btn span,html.themed .menu-btn span::before,html.themed .menu-btn span::after{background:var(--ink)}
+html.themed .card,html.themed .price,html.themed .voice,html.themed .tbl,html.themed .faq details,html.themed .flow li,
+html.themed .arrows button,html.themed .link-banner .cap,html.themed .contact2 .box,html.themed .pager a,html.themed .sns span,
+html.themed .brand-logo,html.themed .logo-big{background:var(--surface);border-color:var(--line);color:var(--ink)}
+html.themed .card,html.themed .price,html.themed .voice,html.themed .contact2 .box,html.themed .pager a{border-radius:var(--radius);overflow:hidden}
+html.themed .tbl th,html.themed .price h3{background:var(--fill);border-color:var(--line)}
+html.themed .tbl td{border-color:var(--line)}
+html.themed .tbl.compare .us{background:var(--accent-soft);color:var(--ink)}
+html.themed .input{background:var(--fill);border-color:var(--line);color:var(--ink);border-radius:var(--radius)}
+html.themed .tag{border-color:var(--line);border-radius:var(--btn-radius)}
+html.themed .fgroup ul a,html.themed .hero2 .sub,html.themed .reasons dd{color:var(--muted)}
+html.themed .reasons,html.themed .reasons>div,html.themed .fgroup,html.themed .site-footer .legal,html.themed .vision-list li{border-color:var(--line)}
+html.themed .lines i{background:var(--fill2)}
+html.themed .logo .mark{border-color:var(--ink);color:var(--muted)}
+
+/* ボタン */
+html.themed .btn{background:transparent;color:var(--ink);border-color:var(--ink);border-radius:var(--btn-radius)}
+html.themed .btn.fill,html.themed .diag,html.themed .steps span.on,html.themed .req,html.themed .timeline .n,html.themed .tile .img b{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+html.themed .gnav .btn-sm{border-color:var(--ink);border-radius:var(--btn-radius)}
+html.themed .diag{border-radius:999px}
+html.themed .target .go{border-color:var(--ink)}
+html.themed .slider-dots i{background:var(--line)} html.themed .slider-dots i.on{background:var(--ink)}
+
+/* 写真の枠（まだ写真がないところ） */
+html.themed .ph{background-color:var(--ph);background-image:var(--ph-img);border-color:transparent;border-radius:var(--radius)}
+html.themed .ph span{background:transparent;color:var(--ph-text)}
+html.themed .target .ph,html.themed .voice .who .ph{border-radius:50%}
+html.themed .overlap .ph:last-child{border-color:var(--bg)}
+html.themed .page-head{background-color:var(--ph);background-image:var(--ph-img)}
+html.themed .page-head::after{background:transparent;color:var(--ph-text)}
+html.themed .hero2 .ph{border-radius:0}
+
+/* 全幅の帯・ブランドのパネル */
+html.themed .band,html.themed .panel{background-color:var(--band);background-image:var(--band-img);color:var(--on-band)}
+html.themed .panel+.panel{background-color:var(--band2);background-image:none}
+html.themed .band::before{color:var(--on-band);opacity:.5}
+html.themed .band .btn,html.themed .panel .go{color:var(--on-band);border-color:var(--on-band)}
+html.themed .panel .logo-ph{border-color:var(--on-band)}
+
+/* 問い合わせ・フッター */
+html.themed .cta2{background:var(--cta-bg);color:var(--cta-ink)}
+html.themed .cta2 .btn{color:var(--cta-ink);border-color:var(--cta-ink)}
+html.themed .cta2 .btn.fill{background:var(--cta-ink);color:var(--cta-bg);border-color:var(--cta-ink)}
+html.themed .site-footer{background:var(--footer-bg);color:var(--footer-ink)}
+html.themed .site-footer .logo .mark{border-color:var(--footer-ink)}
+
+/* 注記ラベルは、デザイン確認中は隠す（切り替えボタンで表示できる） */
+html.themed:not(.show-notes) .note{display:none}
+
+/* ---------- パターンごとの個性 ---------- */
+/* A：細い線・大きな余白・英字は細い明朝系 */
+html.t-a .sec-head .en,html.t-a .page-head .en{font-weight:400}
+html.t-a .sec-head h2{font-family:var(--f-head);color:var(--ink);font-weight:500}
+html.t-a .hero2 h1{font-weight:500;letter-spacing:.08em}
+html.t-a .btn{min-height:52px;letter-spacing:.12em}
+
+/* B：夜空の中の文字は少し発光するように、ボタンは丸く */
+html.t-b .hero2 h1,html.t-b .page-head .en{text-shadow:0 0 24px rgba(255,255,255,.12)}
+html.t-b .sec-head h2{color:var(--muted);font-weight:500}
+html.t-b .zz-num,html.t-b .feat-num{color:transparent;-webkit-text-stroke:1px #4a4e57}
+html.t-b .diag{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+
+/* C：やわらかい影と丸み */
+html.t-c .card,html.t-c .price,html.t-c .voice,html.t-c .contact2 .box{border:0;box-shadow:0 8px 28px rgba(60,64,90,.08)}
+html.t-c .sec-head .en{text-transform:none}
+html.t-c .sec-head h2{color:var(--accent)}
+html.t-c .zz-num,html.t-c .feat-num{color:var(--accent);-webkit-text-stroke:0;opacity:.35}
+html.t-c .page-head .en{text-transform:none}
+
+/* D：太い黒線と大きな斜体の英字、青をアクセントに */
+html.t-d .sec-head .en{font-size:clamp(32px,8vw,64px);text-transform:none}
+html.t-d .page-head .en{font-size:clamp(34px,9vw,96px);text-transform:none}
+html.t-d .sec-head h2{color:var(--accent);font-family:var(--f-head)}
+html.t-d .card,html.t-d .price,html.t-d .tbl,html.t-d .voice{border:1px solid #111}
+html.t-d .tbl th,html.t-d .tbl td{border-color:#111}
+html.t-d .zz-num,html.t-d .feat-num{color:var(--accent);-webkit-text-stroke:0;font-style:italic}
+html.t-d .site-footer .fgroup ul a{color:#bdbdbd}
+html.t-d .reasons,html.t-d .reasons>div,html.t-d .fgroup,html.t-d .site-footer .legal{border-color:#d6d6d6}
+html.t-d .site-footer .fgroup,html.t-d .site-footer .legal{border-color:#333}

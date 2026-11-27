@@ -115,6 +115,39 @@
   }
   phraseWrap(document.body);
 
+  // ---- デザイン案の切り替え（確認用。ページを移動しても選んだ案を覚えておく） ----
+  (function () {
+    var THEMES = [['wire', 'ワイヤー'], ['a', 'A 余白のギャラリー'], ['b', 'B 夜と宇宙'], ['c', 'C 霧とラベンダー'], ['d', 'D アートの青']];
+    function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var link = document.createElement('link');
+    link.rel = 'stylesheet'; link.href = 'assets/themes.css';
+    document.head.appendChild(link);
+    var root = document.documentElement;
+    function apply(t, notes) {
+      THEMES.forEach(function (x) { root.classList.remove('t-' + x[0]); });
+      root.classList.toggle('themed', t !== 'wire');
+      if (t !== 'wire') root.classList.add('t-' + t);
+      root.classList.toggle('show-notes', notes === '1');
+    }
+    var theme = get('zs-theme', 'wire'), notes = get('zs-notes', '0');
+    apply(theme, notes);
+    var box = document.createElement('div');
+    box.className = 'wf-switch';
+    box.innerHTML = '<label for="wf-theme">デザイン案</label>' +
+      '<select id="wf-theme">' + THEMES.map(function (x) {
+        return '<option value="' + x[0] + '"' + (x[0] === theme ? ' selected' : '') + '>' + x[1] + '</option>';
+      }).join('') + '</select>' +
+      '<label class="wf-notes"><input type="checkbox" id="wf-notes"' + (notes === '1' ? ' checked' : '') + '> 注記</label>';
+    document.body.appendChild(box);
+    box.querySelector('#wf-theme').addEventListener('change', function (e) {
+      theme = e.target.value; set('zs-theme', theme); apply(theme, notes);
+    });
+    box.querySelector('#wf-notes').addEventListener('change', function (e) {
+      notes = e.target.checked ? '1' : '0'; set('zs-notes', notes); apply(theme, notes);
+    });
+  })();
+
   var btn = document.querySelector('.menu-btn');
   var drawer = document.querySelector('.drawer');
   if (btn && drawer) {

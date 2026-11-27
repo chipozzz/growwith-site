@@ -480,3 +480,10 @@ h1,h2,h3,.q,.big,.quote{text-wrap:balance}
 .page-head .en{font-size:clamp(24px,7vw,72px)}
 .doc h2{font-size:clamp(15px,4.4vw,17px)}
 .split .sec-head .en{font-size:clamp(24px,9cqi,48px)}
+
+/* デザイン案の切り替えボタン（確認用の道具。本番サイトには入れない） */
+.wf-switch{position:fixed;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:200;
+  display:flex;align-items:center;gap:8px;background:#111;color:#fff;padding:8px 10px;border-radius:10px;font:12px/1.2 "Hiragino Sans","Noto Sans JP",sans-serif;
+  box-shadow:0 4px 16px rgba(0,0,0,.25);letter-spacing:0;word-break:normal}
+.wf-switch select{font:inherit;padding:6px 8px;border-radius:6px;border:0;background:#fff;color:#111;max-width:52vw}
+.wf-switch .wf-notes{display:flex;align-items:center;gap:4px;white-space:nowrap}
