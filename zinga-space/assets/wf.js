@@ -117,7 +117,9 @@
 
   // ---- デザイン案の切り替え（確認用。ページを移動しても選んだ案を覚えておく） ----
   (function () {
-    var THEMES = [['wire', 'ワイヤー'], ['a', 'A 余白のギャラリー'], ['b', 'B 夜と宇宙'], ['c', 'C 霧とラベンダー'], ['d', 'D アートの青']];
+    var THEMES = [['wire', 'ワイヤー'],
+      ['a1', 'A1 ギャラリー（基本）'], ['a2', 'A2 縦書き'], ['a3', 'A3 モダン'], ['a4', 'A4 霞'],
+      ['d1', 'D1 アートの青（基本）'], ['d2', 'D2 夜の青'], ['d3', 'D3 ブロック'], ['d4', 'D4 青と余白']];
     function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
     function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     var link = document.createElement('link');
@@ -126,11 +128,13 @@
     var root = document.documentElement;
     function apply(t, notes) {
       THEMES.forEach(function (x) { root.classList.remove('t-' + x[0]); });
+      root.classList.remove('fam-a', 'fam-d');
       root.classList.toggle('themed', t !== 'wire');
-      if (t !== 'wire') root.classList.add('t-' + t);
+      if (t !== 'wire') { root.classList.add('t-' + t, 'fam-' + t.charAt(0)); }
       root.classList.toggle('show-notes', notes === '1');
     }
     var theme = get('zs-theme', 'wire'), notes = get('zs-notes', '0');
+    if (!THEMES.some(function (x) { return x[0] === theme; })) theme = 'wire';
     apply(theme, notes);
     var box = document.createElement('div');
     box.className = 'wf-switch';
