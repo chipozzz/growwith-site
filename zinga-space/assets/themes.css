@@ -24,7 +24,7 @@ html.t-a2{ --f-body:"Shippori Mincho","Noto Serif JP",serif; --ink:#1b1b1b; --fi
 html.t-a3{ --f-head:"Noto Sans JP",sans-serif; --f-en:"Manrope",sans-serif; --en-w:300; --en-ls:.3em;
   --line:#dcdcdc; --fill:#f7f7f7; --ph-img:linear-gradient(180deg,#f1f1f1 0%,#e6e6e6 100%); --sec-pad:104px; }
 /* A4 霞：白黒の中に、香りの霞のようなグラデーションとすりガラス */
-html.t-a4{ --bg:#f4f4f3; --surface:rgba(255,255,255,.72); --fill:#ebebea; --fill2:#e1e1e0; --line:#dadad8;
+html.t-a4{ --muted:#565656; --ph-text:#8f8f8d; --bg:#f4f4f3; --surface:rgba(255,255,255,.72); --fill:#ebebea; --fill2:#e1e1e0; --line:#dadad8;
   --ph:#e6e6e5; --ph-img:radial-gradient(ellipse at 30% 30%,#fbfbfb 0%,#e4e4e3 45%,#d2d2d0 100%);
   --band:#d9d9d7; --band2:#cfcfcd; --band-img:radial-gradient(ellipse at 70% 40%,#f7f7f6 0%,#d6d6d4 55%,#c3c3c1 100%); --on-band:#151515;
   --header-bg:rgba(244,244,243,.8); --footer-bg:#ebebea; --radius:6px; --btn-radius:999px;

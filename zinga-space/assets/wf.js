@@ -118,7 +118,7 @@
   // ---- デザイン案の切り替え（確認用。ページを移動しても選んだ案を覚えておく） ----
   (function () {
     var THEMES = [['wire', 'ワイヤー'],
-      ['a1', 'A1 ギャラリー（基本）'], ['a2', 'A2 縦書き'], ['a3', 'A3 モダン'], ['a4', 'A4 霞'],
+      ['a1', 'A1 ギャラリー（基本）'], ['a2', 'A2 縦書き'], ['a3', 'A3 モダン'], ['a4', 'A4 霞（決定）'],
       ['d1', 'D1 アートの青（基本）'], ['d2', 'D2 夜の青'], ['d3', 'D3 ブロック'], ['d4', 'D4 青と余白']];
     function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
     function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -133,7 +133,8 @@
       if (t !== 'wire') { root.classList.add('t-' + t, 'fam-' + t.charAt(0)); }
       root.classList.toggle('show-notes', notes === '1');
     }
-    var theme = get('zs-theme', 'wire'), notes = get('zs-notes', '0');
+    // A4 を正式なデザインに決定（2026-12-01）。初めて開いたときは A4 で表示する
+    var theme = get('zs-theme-v2', 'a4'), notes = get('zs-notes', '0');
     if (!THEMES.some(function (x) { return x[0] === theme; })) theme = 'wire';
     apply(theme, notes);
     var box = document.createElement('div');
@@ -145,7 +146,7 @@
       '<label class="wf-notes"><input type="checkbox" id="wf-notes"' + (notes === '1' ? ' checked' : '') + '> 注記</label>';
     document.body.appendChild(box);
     box.querySelector('#wf-theme').addEventListener('change', function (e) {
-      theme = e.target.value; set('zs-theme', theme); apply(theme, notes);
+      theme = e.target.value; set('zs-theme-v2', theme); apply(theme, notes);
     });
     box.querySelector('#wf-notes').addEventListener('change', function (e) {
       notes = e.target.checked ? '1' : '0'; set('zs-notes', notes); apply(theme, notes);
