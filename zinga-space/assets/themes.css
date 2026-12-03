@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Josefin+Sans:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&family=Klee+One:wght@400;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap");
 /* =========================================================
    デザイン案（A系4パターン・D系4パターン）
    ワイヤーフレームの構成はそのままに、色・書体・角の丸み・質感・一部の見せ方を切り替える。
@@ -182,3 +183,17 @@ html.t-d4 .btn{border-color:var(--accent);color:var(--accent)}
 html.t-d4 .sec-head.center::after{content:"";display:block;width:40px;height:2px;background:var(--accent);margin:16px auto 0}
 html.t-d4 .site-footer .fgroup ul a{color:var(--muted)}
 html.t-d4 .site-footer .fgroup,html.t-d4 .site-footer .legal{border-color:var(--line)}
+
+/* =========================================================
+   書体の切り替え（A4の色・形はそのまま、文字だけを変える）
+   <html> に f-1〜f-5 が付いたときに効く。f-1 は今の組み合わせ
+   ========================================================= */
+/* 2 明朝で統一 */
+html.themed.f-2{ --f-head:"Noto Serif JP",serif; --f-body:"Noto Serif JP",serif; --f-en:"Cormorant Garamond",serif; --en-style:normal; --en-ls:.16em; --en-w:500; }
+/* 3 丸ゴシック */
+html.themed.f-3{ --f-head:"Zen Maru Gothic",sans-serif; --f-body:"Zen Maru Gothic",sans-serif; --f-en:"Josefin Sans",sans-serif; --en-style:normal; --en-ls:.14em; --en-w:300; }
+/* 4 すっきりゴシック */
+html.themed.f-4{ --f-head:"Zen Kaku Gothic New",sans-serif; --f-body:"Zen Kaku Gothic New",sans-serif; --f-en:"Jost",sans-serif; --en-style:normal; --en-ls:.2em; --en-w:300; }
+/* 5 手書き風 */
+html.themed.f-5{ --f-head:"Klee One",cursive; --f-body:"Noto Sans JP",sans-serif; --f-en:"Playfair Display",serif; --en-style:italic; --en-ls:.02em; --en-w:500; }
+html.themed.f-5 h1,html.themed.f-5 h2,html.themed.f-5 h3{font-weight:600}
