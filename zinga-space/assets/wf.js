@@ -126,7 +126,7 @@
     link.rel = 'stylesheet'; link.href = 'assets/themes.css';
     document.head.appendChild(link);
     var root = document.documentElement;
-    var FONTS = [['1', '1 今の組み合わせ'], ['2', '2 明朝で統一'], ['3', '3 丸ゴシック'], ['4', '4 すっきりゴシック'], ['5', '5 手書き風']];
+    var FONTS = [['1', '1 今の組み合わせ'], ['2', '2 明朝で統一'], ['3', '3 丸ゴシック'], ['4', '4 すっきりゴシック'], ['5', '5 手書き風'], ['6', '6 明朝＋手書き（2と5の組み合わせ）']];
     var font = get('zs-font', '1');
     if (!FONTS.some(function (x) { return x[0] === font; })) font = '1';
     function applyFont(f) { FONTS.forEach(function (x) { root.classList.remove('f-' + x[0]); }); root.classList.add('f-' + f); }
