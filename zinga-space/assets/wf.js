@@ -126,8 +126,9 @@
     link.rel = 'stylesheet'; link.href = 'assets/themes.css';
     document.head.appendChild(link);
     var root = document.documentElement;
-    var FONTS = [['1', '1 今の組み合わせ'], ['2', '2 明朝で統一'], ['3', '3 丸ゴシック'], ['4', '4 すっきりゴシック'], ['5', '5 手書き風'], ['6', '6 明朝＋手書き（2と5の組み合わせ）']];
-    var font = get('zs-font', '1');
+    var FONTS = [['1', '1 今の組み合わせ'], ['2', '2 明朝で統一'], ['3', '3 丸ゴシック'], ['4', '4 すっきりゴシック'], ['5', '5 手書き風'], ['6', '6 明朝＋手書き（決定）']];
+    // 書体は 6（明朝＋手書き）に決定（2026-12-05）。初めて開いたときは 6 で表示する
+    var font = get('zs-font-v2', '6');
     if (!FONTS.some(function (x) { return x[0] === font; })) font = '1';
     function applyFont(f) { FONTS.forEach(function (x) { root.classList.remove('f-' + x[0]); }); root.classList.add('f-' + f); }
     applyFont(font);
@@ -158,7 +159,7 @@
       theme = e.target.value; set('zs-theme-v2', theme); apply(theme, notes);
     });
     box.querySelector('#wf-font').addEventListener('change', function (e) {
-      font = e.target.value; set('zs-font', font); applyFont(font);
+      font = e.target.value; set('zs-font-v2', font); applyFont(font);
     });
     box.querySelector('#wf-notes').addEventListener('change', function (e) {
       notes = e.target.checked ? '1' : '0'; set('zs-notes', notes); apply(theme, notes);
