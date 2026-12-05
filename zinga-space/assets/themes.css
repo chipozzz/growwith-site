@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Josefin+Sans:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400&family=Klee+One:wght@400;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap");
+/* =========================================================
+   デザイン案（A系4パターン・D系4パターン）
+   ワイヤーフレームの構成はそのままに、色・書体・角の丸み・質感・一部の見せ方を切り替える。
+   <html> に "themed fam-a t-a1" のようなクラスが付いたときだけ効く（wf.js の切り替えボタン）。
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700&family=Bodoni+Moda:ital,wght@0,500;1,500&family=Manrope:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Archivo+Black&display=swap");
+
+/* ================= A系：余白のギャラリー ================= */
+html.fam-a{
+  --bg:#ffffff; --surface:#ffffff; --ink:#151515; --muted:#6e6e6e; --line:#e2e2e2;
+  --fill:#f5f5f4; --fill2:#ebebea; --dark:#151515;
+  --ph:#ececeb; --ph-img:linear-gradient(135deg,#f3f3f2 0%,#e3e3e2 100%); --ph-text:#a3a3a3;
+  --band:#151515; --band2:#262626; --band-img:linear-gradient(135deg,#1d1d1d,#0d0d0d); --on-band:#ffffff;
+  --accent:#151515; --on-accent:#ffffff; --accent-soft:#f0f0ef;
+  --cta-bg:#151515; --cta-ink:#ffffff; --footer-bg:#ffffff; --footer-ink:#151515; --header-bg:rgba(255,255,255,.92);
+  --radius:0px; --btn-radius:0px;
+  --f-head:"Shippori Mincho","Noto Serif JP",serif; --f-body:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --f-en:"Cormorant Garamond",serif; --en-w:500; --en-ls:.14em; --en-style:normal;
+  --sec-pad:112px;
+}
+/* A2 縦書き：本文まで明朝体、キャッチコピーを縦書きに */
+html.t-a2{ --f-body:"Shippori Mincho","Noto Serif JP",serif; --ink:#1b1b1b; --fill:#f6f6f5; --sec-pad:120px; }
+/* A3 モダン：細いゴシック体と細い線、英字は幅広の細字 */
+html.t-a3{ --f-head:"Noto Sans JP",sans-serif; --f-en:"Manrope",sans-serif; --en-w:300; --en-ls:.3em;
+  --line:#dcdcdc; --fill:#f7f7f7; --ph-img:linear-gradient(180deg,#f1f1f1 0%,#e6e6e6 100%); --sec-pad:104px; }
+/* A4 霞：白黒の中に、香りの霞のようなグラデーションとすりガラス */
+html.t-a4{ --muted:#565656; --ph-text:#8f8f8d; --bg:#f4f4f3; --surface:rgba(255,255,255,.72); --fill:#ebebea; --fill2:#e1e1e0; --line:#dadad8;
+  --ph:#e6e6e5; --ph-img:radial-gradient(ellipse at 30% 30%,#fbfbfb 0%,#e4e4e3 45%,#d2d2d0 100%);
+  --band:#d9d9d7; --band2:#cfcfcd; --band-img:radial-gradient(ellipse at 70% 40%,#f7f7f6 0%,#d6d6d4 55%,#c3c3c1 100%); --on-band:#151515;
+  --header-bg:rgba(244,244,243,.8); --footer-bg:#ebebea; --radius:6px; --btn-radius:999px;
+  --en-style:italic; --en-ls:.06em; }
+
+/* ================= D系：アートの青 ================= */
+html.fam-d{
+  --bg:#ffffff; --surface:#ffffff; --ink:#111111; --muted:#5f5f5f; --line:#111111;
+  --fill:#f3f4f7; --fill2:#e7e9ef; --dark:#111111;
+  --ph:#e8eaf0; --ph-img:linear-gradient(135deg,#eceef4 0%,#dde1ea 100%); --ph-text:#9096a3;
+  --band:#1d3fb8; --band2:#14308f; --band-img:linear-gradient(135deg,#2245c4 0%,#14308f 100%); --on-band:#ffffff;
+  --accent:#1d3fb8; --on-accent:#ffffff; --accent-soft:#e6ebfa;
+  --cta-bg:#1d3fb8; --cta-ink:#ffffff; --footer-bg:#111111; --footer-ink:#f2f2f2; --header-bg:rgba(255,255,255,.95);
+  --radius:0px; --btn-radius:0px;
+  --f-head:"Noto Serif JP",serif; --f-body:"Noto Sans JP","Hiragino Sans",sans-serif;
+  --f-en:"Bodoni Moda",serif; --en-w:500; --en-ls:0; --en-style:italic;
+  --sec-pad:104px;
+}
+/* D2 夜の青：濃紺を基調にした、夜の美術館 */
+html.t-d2{ --bg:#0b1430; --surface:#101b3d; --ink:#eef1f8; --muted:#9ba7c6; --line:#26346a;
+  --fill:#0e1836; --fill2:#16224a; --ph:#14204a; --ph-img:radial-gradient(circle at 70% 30%,#2a3a78 0%,#14204a 50%,#0b1430 100%); --ph-text:#5d6c9c;
+  --band:#1d3fb8; --band-img:linear-gradient(135deg,#2a4fd6 0%,#1a3497 100%);
+  --accent:#8fa8ff; --on-accent:#0b1430; --accent-soft:#16224a;
+  --cta-bg:#1d3fb8; --footer-bg:#070d22; --header-bg:rgba(11,20,48,.9); }
+/* D3 ブロック：青の面で大胆に。ポスターのような太い英字 */
+html.t-d3{ --f-head:"Zen Kaku Gothic New","Noto Sans JP",sans-serif; --f-en:"Archivo Black",sans-serif; --en-w:400; --en-ls:-.01em; --en-style:normal;
+  --fill:#eef2ff; --fill2:#dfe6ff; --ph:#dfe6ff; --ph-img:linear-gradient(135deg,#e7ecff 0%,#cfd9ff 100%); --ph-text:#7d8fd0;
+  --accent-soft:#dfe6ff; --line:#1d3fb8; }
+/* D4 青と余白：Aの余白と明朝体に、青を細く効かせる */
+html.t-d4{ --f-head:"Shippori Mincho","Noto Serif JP",serif; --f-en:"Cormorant Garamond",serif; --en-w:500; --en-ls:.04em; --en-style:italic;
+  --line:#e2e3e8; --fill:#f6f7fa; --fill2:#eceef4; --footer-bg:#ffffff; --footer-ink:#111111;
+  --band-img:linear-gradient(135deg,#2a4bc8 0%,#1d3fb8 60%,#16339c 100%); --sec-pad:112px; }
+
+/* =================== 全パターン共通の置きかえ =================== */
+html.themed body{background:var(--bg);color:var(--ink);font-family:var(--f-body);letter-spacing:.02em}
+html.themed h1,html.themed h2,html.themed h3,html.themed .q,html.themed .big,html.themed .yen,html.themed .lead-txt{font-family:var(--f-head)}
+html.themed .sec-head .en,html.themed .page-head .en,html.themed .cta2 .en,html.themed .band .en,
+html.themed .target .en,html.themed .zz-num,html.themed .feat-num,html.themed .fgroup small,html.themed .brand-block .en,
+html.themed .link-banner .cap small,html.themed .msg-open .en{font-family:var(--f-en);font-weight:var(--en-w);letter-spacing:var(--en-ls);font-style:var(--en-style)}
+html.themed .section{padding:calc(var(--sec-pad)*.6) 0;border-bottom:0}
+@media(min-width:768px){html.themed .section{padding:var(--sec-pad) 0}}
+html.themed .section.gray,html.themed .question{background:var(--fill)}
+
+html.themed .site-header{background:var(--header-bg);backdrop-filter:blur(8px);border-bottom-color:var(--line)}
+html.themed .gnav .sub,html.themed .drawer,html.themed .menu-btn{background:var(--surface);border-color:var(--line)}
+html.themed .menu-btn span,html.themed .menu-btn span::before,html.themed .menu-btn span::after{background:var(--ink)}
+html.themed .card,html.themed .price,html.themed .voice,html.themed .tbl,html.themed .faq details,html.themed .flow li,
+html.themed .arrows button,html.themed .link-banner .cap,html.themed .contact2 .box,html.themed .pager a,html.themed .sns span,
+html.themed .brand-logo,html.themed .logo-big{background:var(--surface);border-color:var(--line);color:var(--ink)}
+html.themed .card,html.themed .price,html.themed .voice,html.themed .contact2 .box,html.themed .pager a{border-radius:var(--radius);overflow:hidden}
+html.themed .tbl th,html.themed .price h3{background:var(--fill);border-color:var(--line)}
+html.themed .tbl td{border-color:var(--line)}
+html.themed .tbl.compare .us{background:var(--accent-soft);color:var(--ink)}
+html.themed .input{background:var(--fill);border-color:var(--line);color:var(--ink);border-radius:var(--radius)}
+html.themed .tag{border-color:var(--line);border-radius:var(--btn-radius)}
+html.themed .fgroup ul a,html.themed .hero2 .sub,html.themed .reasons dd{color:var(--muted)}
+html.themed .reasons,html.themed .reasons>div,html.themed .fgroup,html.themed .site-footer .legal,html.themed .vision-list li{border-color:var(--line)}
+html.themed .lines i{background:var(--fill2)}
+html.themed .logo .mark{border-color:var(--ink);color:var(--muted)}
+
+html.themed .btn{background:transparent;color:var(--ink);border-color:var(--ink);border-radius:var(--btn-radius)}
+html.themed .btn.fill,html.themed .diag,html.themed .steps span.on,html.themed .req,html.themed .timeline .n,html.themed .tile .img b{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+html.themed .gnav .btn-sm{border-color:var(--ink);border-radius:var(--btn-radius)}
+html.themed .diag{border-radius:999px}
+html.themed .target .go{border-color:var(--ink)}
+html.themed .slider-dots i{background:var(--line)} html.themed .slider-dots i.on{background:var(--ink)}
+
+html.themed .ph{background-color:var(--ph);background-image:var(--ph-img);border-color:transparent;border-radius:var(--radius)}
+html.themed .ph span{background:transparent;color:var(--ph-text)}
+html.themed .target .ph,html.themed .voice .who .ph{border-radius:50%}
+html.themed .overlap .ph:last-child{border-color:var(--bg)}
+html.themed .page-head{background-color:var(--ph);background-image:var(--ph-img)}
+html.themed .page-head::after{background:transparent;color:var(--ph-text)}
+html.themed .hero2 .ph{border-radius:0}
+
+html.themed .band,html.themed .panel{background-color:var(--band);background-image:var(--band-img);color:var(--on-band)}
+html.themed .panel+.panel{background-color:var(--band2);background-image:none}
+html.themed .band::before{color:var(--on-band);opacity:.5}
+html.themed .band .btn,html.themed .panel .go{color:var(--on-band);border-color:var(--on-band)}
+html.themed .panel .logo-ph{border-color:var(--on-band)}
+
+html.themed .cta2{background:var(--cta-bg);color:var(--cta-ink)}
+html.themed .cta2 .btn{color:var(--cta-ink);border-color:var(--cta-ink)}
+html.themed .cta2 .btn.fill{background:var(--cta-ink);color:var(--cta-bg);border-color:var(--cta-ink)}
+html.themed .site-footer{background:var(--footer-bg);color:var(--footer-ink)}
+html.themed .site-footer .logo .mark{border-color:var(--footer-ink)}
+
+/* 注記ラベルは、デザイン確認中は隠す（切り替えボタンで表示できる） */
+html.themed:not(.show-notes) .note{display:none}
+
+/* =================== A系の個性 =================== */
+html.fam-a .sec-head .en,html.fam-a .page-head .en{font-weight:400}
+html.fam-a .sec-head h2{font-family:var(--f-head);color:var(--ink);font-weight:500}
+html.fam-a .hero2 h1{font-weight:500;letter-spacing:.08em}
+html.fam-a .btn{min-height:52px;letter-spacing:.12em}
+
+/* A2：キャッチコピーを縦書きに（PC・タブレット）、見出しの上に細い縦線 */
+@media(min-width:768px){
+  html.t-a2 .hero2 .copy{top:0;bottom:0;display:flex;align-items:center}
+  html.t-a2 .hero2 .copy .container{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:flex-start;gap:40px;width:100%}
+  html.t-a2 .hero2 h1{writing-mode:vertical-rl;font-size:clamp(30px,3.6vw,48px);letter-spacing:.2em;line-height:1.9;margin-right:4%}
+  html.t-a2 .hero2 .sub{writing-mode:vertical-rl;max-height:340px;line-height:2.2;letter-spacing:.12em;margin-top:120px}
+}
+html.t-a2 .sec-head.center::before,html.t-a2 .sec-head.left::before{content:"";display:block;width:1px;height:48px;background:var(--ink);margin:0 0 20px}
+html.t-a2 .sec-head.center::before{margin-left:auto;margin-right:auto}
+html.t-a2 .lead-txt,html.t-a2 p{line-height:2.1}
+
+/* A3：ボタンは下線だけ、区切りは細い線、英字は幅広 */
+html.t-a3 .sec-head .en{font-size:clamp(22px,4.4vw,34px)}
+html.t-a3 .page-head .en{font-size:clamp(24px,6vw,56px);font-weight:300}
+html.t-a3 h1,html.t-a3 h2,html.t-a3 h3,html.t-a3 .yen{font-weight:300}
+html.t-a3 .sec-head h2{font-family:var(--f-body);font-weight:400;color:var(--muted)}
+html.t-a3 .btn{border:0;border-bottom:1px solid var(--ink);padding:0 4px;min-height:44px;justify-content:space-between;min-width:220px}
+html.t-a3 .cta2 .btn{border:0;border-bottom:1px solid var(--cta-ink)}
+html.t-a3 .cta2 .btn.fill{background:transparent;color:var(--cta-ink)}
+html.t-a3 .section+.section,html.t-a3 .section+.band,html.t-a3 .band+.section{border-top:1px solid var(--line)}
+html.t-a3 .card,html.t-a3 .price{border-color:var(--line)}
+
+/* A4：すりガラスのような面と、やわらかい影 */
+html.t-a4 .card,html.t-a4 .price,html.t-a4 .voice,html.t-a4 .contact2 .box{backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+html.t-a4 .band .btn{background:rgba(255,255,255,.4)}
+html.t-a4 .cta2{background:radial-gradient(ellipse at 20% 20%,#3a3a3a 0%,#151515 70%)}
+
+/* =================== D系の個性 =================== */
+html.fam-d .sec-head .en{font-size:clamp(32px,8vw,64px);text-transform:none}
+html.fam-d .page-head .en{font-size:clamp(34px,9vw,96px);text-transform:none}
+html.fam-d .sec-head h2{color:var(--accent);font-family:var(--f-head)}
+html.fam-d .card,html.fam-d .price,html.fam-d .tbl,html.fam-d .voice{border:1px solid var(--line)}
+html.fam-d .zz-num,html.fam-d .feat-num{color:var(--accent);-webkit-text-stroke:0;font-style:italic}
+html.fam-d .site-footer .fgroup ul a{color:#bdbdbd}
+html.fam-d .site-footer .fgroup,html.fam-d .site-footer .legal{border-color:#333}
+
+/* D2：夜の青 */
+html.t-d2 .hero2 h1,html.t-d2 .page-head .en{text-shadow:0 0 28px rgba(120,150,255,.25)}
+html.t-d2 .site-footer .fgroup,html.t-d2 .site-footer .legal{border-color:#1c2752}
+
+/* D3：メインビジュアルまで青で塗る、太いポスター英字 */
+html.t-d3 .hero2 .ph{background:linear-gradient(135deg,#2245c4 0%,#14308f 100%)}
+html.t-d3 .hero2 .ph span{color:rgba(255,255,255,.5)}
+html.t-d3 .hero2 h1{color:#fff;font-weight:700}
+html.t-d3 .hero2 .sub{color:rgba(255,255,255,.82)}
+html.t-d3 .sec-head .en,html.t-d3 .page-head .en{text-transform:uppercase;line-height:1}
+html.t-d3 .sec-head h2{font-family:var(--f-head);font-weight:700}
+html.t-d3 h2,html.t-d3 h3{font-weight:700}
+html.t-d3 .card,html.t-d3 .price,html.t-d3 .voice,html.t-d3 .tbl{border:2px solid var(--accent)}
+html.t-d3 .btn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+html.t-d3 .band .btn{background:#fff;color:var(--accent);border-color:#fff}
+html.t-d3 .zz-num,html.t-d3 .feat-num{font-style:normal}
+
+/* D4：青は細く、余白と明朝体で上品に */
+html.t-d4 .sec-head .en{font-size:clamp(30px,6.4vw,52px)}
+html.t-d4 .page-head .en{font-size:clamp(30px,7.4vw,80px)}
+html.t-d4 .card,html.t-d4 .price,html.t-d4 .tbl,html.t-d4 .voice{border-color:var(--line)}
+html.t-d4 .btn{border-color:var(--accent);color:var(--accent)}
+html.t-d4 .sec-head.center::after{content:"";display:block;width:40px;height:2px;background:var(--accent);margin:16px auto 0}
+html.t-d4 .site-footer .fgroup ul a{color:var(--muted)}
+html.t-d4 .site-footer .fgroup,html.t-d4 .site-footer .legal{border-color:var(--line)}
+
+/* =========================================================
+   書体の切り替え（A4の色・形はそのまま、文字だけを変える）
+   <html> に f-1〜f-5 が付いたときに効く。f-1 は今の組み合わせ
+   ========================================================= */
+/* 2 明朝で統一 */
+html.themed.f-2{ --f-head:"Noto Serif JP",serif; --f-body:"Noto Serif JP",serif; --f-en:"Cormorant Garamond",serif; --en-style:normal; --en-ls:.16em; --en-w:500; }
+/* 3 丸ゴシック */
+html.themed.f-3{ --f-head:"Zen Maru Gothic",sans-serif; --f-body:"Zen Maru Gothic",sans-serif; --f-en:"Josefin Sans",sans-serif; --en-style:normal; --en-ls:.14em; --en-w:300; }
+/* 4 すっきりゴシック */
+html.themed.f-4{ --f-head:"Zen Kaku Gothic New",sans-serif; --f-body:"Zen Kaku Gothic New",sans-serif; --f-en:"Jost",sans-serif; --en-style:normal; --en-ls:.2em; --en-w:300; }
+/* 5 手書き風 */
+html.themed.f-5{ --f-head:"Klee One",cursive; --f-body:"Noto Sans JP",sans-serif; --f-en:"Playfair Display",serif; --en-style:italic; --en-ls:.02em; --en-w:500; }
+html.themed.f-5 h1,html.themed.f-5 h2,html.themed.f-5 h3{font-weight:600}
+/* 6 明朝＋手書き（2をベースに、気持ちを伝えたい言葉だけ手書き風に） */
+html.themed.f-6{ --f-head:"Noto Serif JP",serif; --f-body:"Noto Serif JP",serif; --f-en:"Cormorant Garamond",serif; --en-style:normal; --en-ls:.16em; --en-w:500; }
+html.themed.f-6 .hero2 h1,html.themed.f-6 .question .q,html.themed.f-6 .band h2,
+html.themed.f-6 #message h2,html.themed.f-6 .closing,html.themed.f-6 .voice>p:not(.qm),
+html.themed.f-6 .sign{font-family:"Klee One",cursive;font-weight:600}
+html.themed.f-6 .msg-body,html.themed.f-6 .lead-txt{line-height:2.1}
