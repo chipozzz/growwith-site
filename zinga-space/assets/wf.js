@@ -126,12 +126,8 @@
     link.rel = 'stylesheet'; link.href = 'assets/themes.css';
     document.head.appendChild(link);
     var root = document.documentElement;
-    var FONTS = [['1', '1 今の組み合わせ'], ['2', '2 明朝で統一'], ['3', '3 丸ゴシック'], ['4', '4 すっきりゴシック'], ['5', '5 手書き風'], ['6', '6 明朝＋手書き（決定）']];
-    // 書体は 6（明朝＋手書き）に決定（2026-12-05）。初めて開いたときは 6 で表示する
-    var font = get('zs-font-v2', '6');
-    if (!FONTS.some(function (x) { return x[0] === font; })) font = '1';
-    function applyFont(f) { FONTS.forEach(function (x) { root.classList.remove('f-' + x[0]); }); root.classList.add('f-' + f); }
-    applyFont(font);
+    // 書体は 6（明朝＋手書き）に決定。他の候補は削除したので切り替えもなし
+    root.classList.add('f-6');
     function apply(t, notes) {
       THEMES.forEach(function (x) { root.classList.remove('t-' + x[0]); });
       root.classList.remove('fam-a', 'fam-d');
@@ -149,17 +145,10 @@
       '<select id="wf-theme">' + THEMES.map(function (x) {
         return '<option value="' + x[0] + '"' + (x[0] === theme ? ' selected' : '') + '>' + x[1] + '</option>';
       }).join('') + '</select>' +
-      '<label for="wf-font">書体</label>' +
-      '<select id="wf-font">' + FONTS.map(function (x) {
-        return '<option value="' + x[0] + '"' + (x[0] === font ? ' selected' : '') + '>' + x[1] + '</option>';
-      }).join('') + '</select>' +
       '<label class="wf-notes"><input type="checkbox" id="wf-notes"' + (notes === '1' ? ' checked' : '') + '> 注記</label>';
     document.body.appendChild(box);
     box.querySelector('#wf-theme').addEventListener('change', function (e) {
       theme = e.target.value; set('zs-theme-v2', theme); apply(theme, notes);
-    });
-    box.querySelector('#wf-font').addEventListener('change', function (e) {
-      font = e.target.value; set('zs-font-v2', font); applyFont(font);
     });
     box.querySelector('#wf-notes').addEventListener('change', function (e) {
       notes = e.target.checked ? '1' : '0'; set('zs-notes', notes); apply(theme, notes);
