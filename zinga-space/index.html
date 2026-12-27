@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOP | ZINGA spAce（ワイヤーフレーム）</title>
+<title>TOP | SpAce（ワイヤーフレーム）</title>
 <link rel="stylesheet" href="assets/wf.css">
 </head>
 <body data-page="top">
@@ -11,8 +11,9 @@
 
 <main>
   <!-- ① HERO：全画面のスライド -->
-  <section class="hero2">
-    <div class="ph photo"><img src="assets/img/hero.jpg" alt="Op.PARFUMの香水と化粧箱" srcset="assets/img/hero-sm.jpg 800w, assets/img/hero.jpg 1477w" sizes="100vw" decoding="async" fetchpriority="high" style="object-position:62% 50%"><span>HERO メインビジュアル（写真 / 動画・3枚をスライド）</span></div>
+  <section class="hero2 text-only">
+    <!-- 写真は、合うものが撮れるまでなし（2026-12-27 打ち合わせ） -->
+    <div class="ph hero-plain" aria-hidden="true"></div>
     <div class="copy"><div class="container">
       <span class="note">① TOP / HERO</span>
       <h1>香りで心を動かし、<br>記憶に残る体験を届ける。</h1>
@@ -43,7 +44,7 @@
       <div class="targets">
         <a class="target" href="service-personal.html"><div class="ph photo"><img src="assets/img/target-personal.jpg" alt="オーダーフレグランスの香水ボトル" decoding="async" loading="lazy"><span>写真</span></div>
           <span class="en">PERSONAL</span><b>個人</b><small>オーダーフレグランス</small><span class="go">→</span></a>
-        <a class="target" href="service-business.html"><div class="ph photo"><img src="assets/img/target-space.jpg" alt="棚に置かれたディフューザー" decoding="async" loading="lazy"><span>写真</span></div>
+        <a class="target" href="service-business.html"><div class="ph photo"><img src="assets/img/machine-round.jpg" alt="空間に香りを広げる機械" decoding="async" loading="lazy"><span>写真</span></div>
           <span class="en">SPACE</span><b>空間</b><small>イベント・オフィシャルの香り</small><span class="go">→</span></a>
         <a class="target" href="service-business.html#oem"><div class="ph photo"><img src="assets/img/target-oem.jpg" alt="香水の容器・キャップ・紙見本" decoding="async" loading="lazy"><span>写真</span></div>
           <span class="en">OEM</span><b>OEM</b><small>販売目的の商品開発</small><span class="go">→</span></a>
@@ -86,28 +87,25 @@
     </div>
   </section>
 
-  <!-- 実績・お客様の声（スライダー） -->
+  <!-- 実績：会社・お店のロゴで見せる（名前は許可が取れるまで書かない） -->
   <section class="section gray" id="works">
     <div class="container">
-      <div class="slider-head">
-        <div class="sec-head left"><span class="note">実績・お客様の声（提案）</span><p class="en">WORKS</p><h2>実績・お客様の声</h2></div>
-        <div class="arrows"><button type="button" aria-label="前へ">←</button><button type="button" aria-label="次へ">→</button></div>
+      <div class="sec-head center"><span class="note">実績（空間・OEM。ロゴは許可が取れた順に入れる）</span><p class="en">WORKS</p><h2>実績</h2></div>
+      <div class="grid g2">
+        <div class="card"><span class="tag">空間</span><div class="logo-grid"><div class="logo-slot"><span>ロゴ掲載の確認中</span></div><div class="logo-slot"><span>ロゴ掲載の確認中</span></div><div class="logo-slot"><span>ロゴ掲載の確認中</span></div><div class="logo-slot"><span>ロゴ掲載の確認中</span></div></div></div>
+        <div class="card"><span class="tag">OEM</span><div class="logo-grid"><div class="logo-slot"><span>ロゴ掲載の確認中</span></div><div class="logo-slot"><span>ロゴ掲載の確認中</span></div><div class="logo-slot"><span>ロゴ掲載の確認中</span></div><div class="logo-slot"><span>ロゴ掲載の確認中</span></div></div></div>
       </div>
-      <div class="slider">
-        <div class="card"><div class="ph r43"><span>実績写真</span></div><span class="tag">個人</span><h3>実績タイトル</h3><p style="font-size:13px;color:var(--muted)">概要・お客様の声</p></div>
-        <div class="card"><div class="ph r43"><span>実績写真</span></div><span class="tag">空間</span><h3>実績タイトル</h3><p style="font-size:13px;color:var(--muted)">概要・お客様の声</p></div>
-        <div class="card"><div class="ph r43"><span>実績写真</span></div><span class="tag">OEM</span><h3>実績タイトル</h3><p style="font-size:13px;color:var(--muted)">概要・お客様の声</p></div>
-        <div class="card"><div class="ph r43"><span>実績写真</span></div><span class="tag">空間</span><h3>実績タイトル</h3><p style="font-size:13px;color:var(--muted)">概要・お客様の声</p></div>
-      </div>
-      <div class="slider-dots" aria-hidden="true"><i class="on"></i><i></i></div>
     </div>
   </section>
 
   <!-- Instagram -->
   <section class="section" id="instagram">
     <div class="container">
-      <div class="sec-head center"><span class="note">Instagram（提案・アカウントがあれば）</span><p class="en">INSTAGRAM</p><h2>@アカウント名</h2></div>
-      <div class="insta"><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div></div>
+      <div class="sec-head center"><span class="note">Instagram（SpAce と Op.PARFUM の2つ）</span><p class="en">INSTAGRAM</p><h2>公式アカウント</h2></div>
+      <div class="grid g2">
+        <div class="ig"><h3>SpAce</h3><p class="ig-id">アカウント名〔確認中〕</p><div class="insta"><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div></div></div>
+        <div class="ig"><h3>Op.PARFUM</h3><p class="ig-id">アカウント名〔確認中〕</p><div class="insta"><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div><div class="ph"><span>投稿</span></div></div></div>
+      </div>
     </div>
   </section>
 </main>

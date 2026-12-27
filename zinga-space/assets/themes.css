@@ -228,3 +228,40 @@ html.themed .page-head{background-image:linear-gradient(rgba(244,244,243,.55),rg
 html.themed .page-head::after{content:none}
 /* ヘッダー・フッターのロゴマーク */
 .logo .mark{background:#fff url(img/mark.jpg) center/78% no-repeat;font-size:0;color:transparent}
+
+/* ===== 2026-12-27 打ち合わせの直し ===== */
+/* TOP：写真なし。文字を主役に */
+.hero2.text-only .copy{top:0;bottom:0;display:flex;align-items:center}
+.hero2.text-only .copy .container{width:100%}
+.hero2.text-only h1{font-size:clamp(20px,6.8vw,68px);color:var(--ink)}
+html.themed .hero2.text-only .sub{color:var(--ink);font-size:clamp(15px,1.4vw,18px);max-width:620px;margin-top:28px}
+/* 実績：ロゴの枠 */
+.logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.logo-slot{aspect-ratio:5/3;display:grid;place-items:center;text-align:center;border:1px dashed #b5b5b3;border-radius:var(--radius,0);background:#fff;padding:8px;font-size:12px;color:var(--muted)}
+.logo-slot img{max-width:80%;max-height:70%;object-fit:contain}
+/* Instagram：2つのアカウント */
+.ig{text-align:center}
+.ig h3{font-size:18px}
+.ig-id{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.ig .insta{grid-template-columns:repeat(3,1fr)}
+/* いただいた声：長い声を大きく、短い声を横に */
+.voices{display:grid;gap:20px}
+.voices .voice{align-content:start}
+@media(min-width:900px){.voices{grid-template-columns:1.4fr 1fr}.voices .v-main{grid-row:span 2}}
+/* 比較表：2列なので、スマホでも横に動かさず全部見える */
+.tbl.compare.two{min-width:0;max-width:760px;margin:0 auto}
+.tbl.compare.two thead th{width:25%}
+.tbl.compare.two thead th:first-child{width:50%}
+/* 業種の写真：サイトの白黒にそろえる */
+.ph.photo.mono>img{filter:grayscale(1)}
+/* 入口のカード：文字の板は写真の下に置き、顔に重ねない */
+.link-banner .ph{aspect-ratio:3/2}
+.link-banner .cap{position:relative}
+.link-banner .ph.photo.contain>img{padding:4%}
+/* ロゴの丸枠：枠いっぱいに入れて、すき間を出さない */
+.panel .logo-ph.photo{border:0;width:140px;height:140px}
+.panel .logo-ph.photo img{object-fit:cover}
+/* メンバー2人 */
+.members{max-width:720px;margin:0 auto}
+/* 業種タイル：説明の長さが違っても、名前の板の位置をそろえる */
+.tile{align-content:start}

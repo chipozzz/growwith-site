@@ -4,7 +4,7 @@
    - ページ遷移時の「spAce」表示（ローディング演出）は入れない */
 (function () {
   // 香り診断ツール（外部・別プロジェクト）のURL。決まったら差し替える
-  var DIAGNOSIS_URL = '#diagnosis-external';
+  var DIAGNOSIS_URL = 'https://kaori-check.vercel.app';
 
   var page = document.body.getAttribute('data-page') || '';
   function cur(p) { return page === p ? ' aria-current="page"' : ''; }
@@ -12,7 +12,7 @@
 
   var header =
     '<header class="site-header"><div class="container bar">' +
-      '<a class="logo" href="index.html" aria-label="ZINGA spAce トップへ"><span class="mark">LOGO</span>ZINGA spAce</a>' +
+      '<a class="logo" href="./" aria-label="SpAce トップへ"><span class="mark"></span>SpAce</a>' +
       '<nav class="gnav" aria-label="メインメニュー"><ul>' +
         '<li class="has-sub"><a href="service.html"' + cur('service') + '>事業内容</a>' +
           '<div class="sub"><a href="service-personal.html">個人向け</a><a href="service-business.html">法人向け</a></div></li>' +
@@ -47,7 +47,7 @@
     '</div></section>' +
     '<footer class="site-footer"><div class="container">' +
       '<div class="fcols">' +
-        '<div><a class="logo" href="index.html"><span class="mark">LOGO</span>ZINGA spAce</a>' +
+        '<div><a class="logo" href="./"><span class="mark"></span>SpAce</a>' +
           '<p style="margin-top:12px;color:var(--muted)">香りで心を動かし、記憶に残る体験を届ける。</p>' +
           '<p style="margin-top:8px;color:var(--muted)">所在地・連絡先などが入ります</p>' +
           '<div class="sns" aria-label="SNS"><span>IG</span><span>SNS</span></div></div>' +
@@ -64,7 +64,7 @@
       '<div class="legal"><nav>' +
         '<a href="tokushoho.html">特定商取引法に基づく表記</a>' +
         '<a href="privacy.html">プライバシーポリシー</a>' +
-      '</nav><small>© ZINGA spAce</small></div>' +
+      '</nav><small>© SpAce</small></div>' +
     '</div></footer>';
 
   var h = document.getElementById('wf-header');
@@ -86,8 +86,8 @@
       var out = [], cur = '', prev = '';
       for (var it = seg.segment(text)[Symbol.iterator](), r = it.next(); !r.done; r = it.next()) {
         var s = r.value.segment;
-        var join = cur !== '' && !PUNCT_END.test(cur) && (
-          NO_START.test(s) || NO_END.test(cur) ||
+        var join = cur !== '' && NO_START.test(s) || cur !== '' && !PUNCT_END.test(cur) && (
+          NO_END.test(cur) ||
           (HIRA.test(s) && s !== 'お' && s !== 'ご' && (!HIRA.test(prev) || HIRA.test(prev))) ||
           (KATA.test(s) && KATA.test(prev)) || ((prev === 'お' || prev === 'ご') && /^[\u4E00-\u9FFF]/.test(s)) || /^[\d,.]+$/.test(s) && /[¥￥\d,.]$/.test(cur));
         if (cur !== '' && !join) { out.push(cur); cur = ''; }
