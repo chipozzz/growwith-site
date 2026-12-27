@@ -194,3 +194,37 @@ html.themed.f-6 .hero2 h1,html.themed.f-6 .question .q,html.themed.f-6 .band h2,
 html.themed.f-6 #message h2,html.themed.f-6 .closing,html.themed.f-6 .voice>p:not(.qm),
 html.themed.f-6 .sign{font-family:"Klee One",cursive;font-weight:600}
 html.themed.f-6 .msg-body,html.themed.f-6 .lead-txt{line-height:2.1}
+
+/* ===== 写真の挿入（Drive「SpAce Ver.02 / images」から選定・縮小） ===== */
+.ph.photo{padding:0;overflow:hidden;background:var(--fill2)}
+.ph.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph.photo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ph.photo.contain{background:#fff}
+.ph.photo.contain>img{object-fit:contain;padding:6%}
+html.themed .ph.photo{background-image:none}
+/* ロゴ：白背景をそのまま見せる */
+html.themed .brand-logo.photo{background:#fff}
+.link-banner .ph.photo.contain{background:#000}
+.link-banner .ph.photo.contain>img{padding:4% 0 18%}
+/* ブランドパネルの丸いロゴ枠 */
+.panel .logo-ph.photo{position:relative;overflow:hidden;background:#fff;padding:0}
+.panel .logo-ph.photo.dark{background:#000}
+.panel .logo-ph.photo img{width:100%;height:100%;object-fit:contain;display:block}
+/* HERO：文字が読めるよう下側に霞をかける */
+.hero2 .ph.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(244,244,243,.92) 0%,rgba(244,244,243,.6) 38%,rgba(244,244,243,0) 70%)}
+.hero2 .copy{z-index:1}
+/* 全幅の帯：写真＋霞 */
+html.themed .band.photo{background-size:cover;background-position:center;background-color:var(--band)}
+html.themed .band.photo::before{content:"";inset:0;top:0;left:0;background:rgba(244,244,243,.7);opacity:1}
+html.themed .band.photo>*{position:relative}
+#concept-band.photo{background-image:url(img/band-concept-sm.jpg)}
+#oem.photo{background-image:url(img/band-oem-sm.jpg)}
+@media(min-width:768px){
+  #concept-band.photo{background-image:url(img/band-concept.jpg)}
+  #oem.photo{background-image:url(img/band-oem.jpg)}
+}
+/* ページ見出し：大理石の質感 */
+html.themed .page-head{background-image:linear-gradient(rgba(244,244,243,.55),rgba(244,244,243,.55)),url(img/head-marble.jpg);background-size:cover;background-position:center}
+html.themed .page-head::after{content:none}
+/* ヘッダー・フッターのロゴマーク */
+.logo .mark{background:#fff url(img/mark.jpg) center/78% no-repeat;font-size:0;color:transparent}
