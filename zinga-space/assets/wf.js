@@ -115,44 +115,12 @@
   }
   phraseWrap(document.body);
 
-  // ---- デザイン案の切り替え（確認用。ページを移動しても選んだ案を覚えておく） ----
+  // デザインは A4「霞」＋書体6「明朝＋手書き」に決定。確認用の切り替えは 2026-12-30 に外した
   (function () {
-    var THEMES = [['wire', 'ワイヤー'],
-      ['a1', 'A1 ギャラリー（基本）'], ['a2', 'A2 縦書き'], ['a3', 'A3 モダン'], ['a4', 'A4 霞（決定）'],
-      ['d1', 'D1 アートの青（基本）'], ['d2', 'D2 夜の青'], ['d3', 'D3 ブロック'], ['d4', 'D4 青と余白']];
-    function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
-    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     var link = document.createElement('link');
     link.rel = 'stylesheet'; link.href = 'assets/themes.css';
     document.head.appendChild(link);
-    var root = document.documentElement;
-    // 書体は 6（明朝＋手書き）に決定。他の候補は削除したので切り替えもなし
-    root.classList.add('f-6');
-    function apply(t, notes) {
-      THEMES.forEach(function (x) { root.classList.remove('t-' + x[0]); });
-      root.classList.remove('fam-a', 'fam-d');
-      root.classList.toggle('themed', t !== 'wire');
-      if (t !== 'wire') { root.classList.add('t-' + t, 'fam-' + t.charAt(0)); }
-      root.classList.toggle('show-notes', notes === '1');
-    }
-    // A4 を正式なデザインに決定（2026-12-01）。初めて開いたときは A4 で表示する
-    var theme = get('zs-theme-v2', 'a4'), notes = get('zs-notes', '0');
-    if (!THEMES.some(function (x) { return x[0] === theme; })) theme = 'wire';
-    apply(theme, notes);
-    var box = document.createElement('div');
-    box.className = 'wf-switch';
-    box.innerHTML = '<label for="wf-theme">デザイン案</label>' +
-      '<select id="wf-theme">' + THEMES.map(function (x) {
-        return '<option value="' + x[0] + '"' + (x[0] === theme ? ' selected' : '') + '>' + x[1] + '</option>';
-      }).join('') + '</select>' +
-      '<label class="wf-notes"><input type="checkbox" id="wf-notes"' + (notes === '1' ? ' checked' : '') + '> 注記</label>';
-    document.body.appendChild(box);
-    box.querySelector('#wf-theme').addEventListener('change', function (e) {
-      theme = e.target.value; set('zs-theme-v2', theme); apply(theme, notes);
-    });
-    box.querySelector('#wf-notes').addEventListener('change', function (e) {
-      notes = e.target.checked ? '1' : '0'; set('zs-notes', notes); apply(theme, notes);
-    });
+    document.documentElement.classList.add('themed', 'fam-a', 't-a4', 'f-6');
   })();
 
   var btn = document.querySelector('.menu-btn');
