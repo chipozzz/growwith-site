@@ -262,8 +262,6 @@ html.themed .hero-btns .btn{min-height:56px;min-width:230px}
 .tbl.compare.two{min-width:0;max-width:760px;margin:0 auto}
 .tbl.compare.two thead th{width:25%}
 .tbl.compare.two thead th:first-child{width:50%}
-/* 業種の写真：サイトの白黒にそろえる */
-.ph.photo.mono>img{filter:grayscale(1)}
 /* 入口のカード：文字の板は写真の下に置き、顔に重ねない */
 .link-banner .ph{aspect-ratio:3/2}
 .link-banner .cap{position:relative}
@@ -275,5 +273,19 @@ html.themed .hero-btns .btn{min-height:56px;min-width:230px}
 .members{max-width:720px;margin:0 auto}
 /* 業種タイル：説明の長さが違っても、名前の板の位置をそろえる */
 .tile{align-content:start}
-/* AIの画像：となりの写真に合わせて色をおさえる */
-.ph.photo.calm>img{filter:saturate(.4) brightness(.96)}
+
+/* ===== 2026-12-30 写真の見直し ===== */
+/* 写真はすべて白黒にそろえる（撮った場所や光の違いを目立たせない） */
+.ph.photo:not(.contain):not(.brand-logo)>img{filter:grayscale(1) contrast(1.03)}
+.ph.p45{aspect-ratio:4/5;min-height:0}
+@media(min-width:768px){.split>.ph.p45,.split>.ph.sq{max-width:440px;width:100%;justify-self:end}}
+/* 良い写真が無い所は、写真なしで文字だけ */
+.zz-row.no-img{max-width:680px;margin:0 auto;text-align:center}
+@media(min-width:768px){.zz-row.no-img{grid-template-columns:1fr}}
+html.themed .band:not(.photo)::before{content:none}
+/* こんな空間に：文字だけのカード */
+.places{display:grid;gap:0 40px;border-top:1px solid var(--line)}
+.place{padding:26px 0;border-bottom:1px solid var(--line)}
+.place h3{font-size:18px;margin-bottom:8px}
+.place p{font-size:14px;color:var(--muted)}
+@media(min-width:768px){.places{grid-template-columns:1fr 1fr}.place{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline;padding:32px 0}.place h3{margin:0}}
