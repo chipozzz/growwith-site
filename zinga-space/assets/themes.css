@@ -239,11 +239,16 @@ html.themed .hero2.text-only .sub{color:var(--ink);font-size:clamp(15px,1.4vw,18
 .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .logo-slot{aspect-ratio:5/3;display:grid;place-items:center;text-align:center;border:1px dashed #b5b5b3;border-radius:var(--radius,0);background:#fff;padding:8px;font-size:12px;color:var(--muted)}
 .logo-slot img{max-width:80%;max-height:70%;object-fit:contain}
-/* Instagram：2つのアカウント */
-.ig{text-align:center}
-.ig h3{font-size:18px}
-.ig-id{font-size:13px;color:var(--muted);margin:2px 0 14px}
-.ig .insta{grid-template-columns:repeat(3,1fr)}
+/* Instagram：2つのアカウントへのボタン（URLが届くまでは押せない見た目） */
+.ig-ctas{display:grid;gap:20px;max-width:820px;margin:0 auto;text-align:center}
+@media(min-width:768px){.ig-ctas{grid-template-columns:1fr 1fr}}
+html.themed .ig-btn{width:100%;min-height:72px;font-size:16px;letter-spacing:.06em;padding:0 16px}
+html.themed .ig-btn.is-pending{color:var(--muted);border:1px dashed #b5b5b3;background:var(--fill);cursor:not-allowed}
+.ig-id{font-size:12px;color:var(--muted);margin-top:8px}
+/* TOP：最初の画面のボタン */
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+html.themed .hero-btns .btn{min-height:56px;min-width:230px}
+@media(max-width:559px){.hero-btns{flex-direction:column;gap:12px;margin-top:32px}html.themed .hero-btns .btn{width:100%}}
 /* いただいた声：長い声を大きく、短い声を横に */
 .voices{display:grid;gap:20px}
 .voices .voice{align-content:start}
