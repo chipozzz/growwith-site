@@ -85,9 +85,6 @@ a.card{display:block;text-decoration:none}
 .crumb{font-size:12px;color:var(--muted);margin-bottom:16px}
 .crumb a{text-decoration:none}
 
-/* ページ内リンク */
-.anchors{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.anchors a{font-size:13px;border:1px solid var(--line);padding:4px 12px;text-decoration:none;background:#fff}
 
 /* HERO */
 .hero{position:relative}
