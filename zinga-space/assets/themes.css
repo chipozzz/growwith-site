@@ -270,3 +270,5 @@ html.themed .hero-btns .btn{min-height:56px;min-width:230px}
 .members{max-width:720px;margin:0 auto}
 /* 業種タイル：説明の長さが違っても、名前の板の位置をそろえる */
 .tile{align-content:start}
+/* AIの画像：となりの写真に合わせて色をおさえる */
+.ph.photo.calm>img{filter:saturate(.4) brightness(.96)}
