@@ -50,7 +50,7 @@
         '<div><a class="logo" href="./"><span class="mark"></span>SpAce</a>' +
           '<p style="margin-top:12px;color:var(--muted)">香りで心を動かし、記憶に残る体験を届ける。</p>' +
           '<p style="margin-top:8px;color:var(--muted)">大阪府大阪市西区南堀江</p>' +
-          '<div class="sns" aria-label="SNS"><span>IG</span><span>SNS</span></div></div>' +
+          '<p class="sns-links">Instagram：<a href="https://www.instagram.com/space_fragrance_" target="_blank" rel="noopener">SpAce ↗</a><a href="https://www.instagram.com/op.parfum_" target="_blank" rel="noopener">Op.PARFUM ↗</a></p></div>' +
         '<nav class="fnav" aria-label="フッターメニュー">' +
           '<div class="fgroup"><small>SERVICE</small><a class="fparent" href="service.html">事業内容</a>' +
             '<ul><li><a href="service-personal.html">個人向け</a></li><li><a href="service-business.html">法人向け</a></li><li><a href="service-business.html#oem">OEM</a></li></ul></div>' +
